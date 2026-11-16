@@ -54,7 +54,7 @@
         </td>
         <td>
             <div class="d-flex justify-content-center gap-1">
-            <btn-component @click="absen(pegawai)">Absen</btn-component>
+            <btn-component @click="absen(pegawai)" variant="danger">Absen</btn-component>
             <btn-component @click="hadir(pegawai)">Hadir</btn-component>
             <btn-component @click="pulang(pegawai)">Pulang</btn-component>
             </div>
