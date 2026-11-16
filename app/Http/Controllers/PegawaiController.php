@@ -7,11 +7,25 @@ use App\Models\Pegawai;
 
 class PegawaiController extends Controller
 {
+    private function resetStatusKehadiran(): void
+    {
+        Pegawai::where('status_kehadiran', '!=', 'Absen')
+            ->where(function ($q) {
+                $q->whereNull('waktu_hadir')
+                ->orWhere('waktu_hadir', '<', today()); // today() uses APP_TIMEZONE (Jakarta)
+            })
+            ->update([
+                'status_kehadiran' => 'Absen',
+                'waktu_hadir'      => null,
+                'waktu_pulang'     => null,
+            ]);
+    }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
+        $this->resetStatusKehadiran();
         $pegawais = Pegawai::all();
         return view('index', compact('pegawais'));
     }
