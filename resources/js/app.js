@@ -29,7 +29,7 @@ const app = createApp({
             return datetime.substring(11, 16); // "YYYY-MM-DD HH:MM:SS" -> "HH:MM"
         },
         confirmDelete(event){
-            event.preventDefault(); // stop the native submit immediately, no exceptions
+            event.preventDefault();
             if (confirm('Yakin ingin hapus data?')) {
                 event.target.closest('form').submit();
             }
@@ -46,8 +46,10 @@ const app = createApp({
             }
         },
         absen(pegawais){
-            pegawais.status_kehadiran = 'Absen';
-            this.updateKehadiran(pegawais);
+            if (confirm('Mengubah status kehadiran ke Absen akan menghapus data waktu kehadiran dan pulang.\nYakin ingin mengubah status?')) {
+                pegawais.status_kehadiran = 'Absen';
+                this.updateKehadiran(pegawais);
+            }
         },
         hadir(pegawais){
             pegawais.status_kehadiran = 'Hadir';
