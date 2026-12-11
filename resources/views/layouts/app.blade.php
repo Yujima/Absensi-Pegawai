@@ -11,6 +11,13 @@
         <nav class="navbar navbar-expand-lg bg-white shadow-sm bg-gradient navbar-light mb-4">
             <div class="container-fluid">
                 <a href="{{ route('index') }}" class="navbar-brand ms-5">Absensi Pegawai</a>
+                 @auth
+                <ul class="navbar-nav me-auto mb-lg-0">
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('riwayat.*') ? 'active' : '' }}" href="{{ route('riwayat.index') }}">Riwayat</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('laporan.mingguan') ? 'active' : '' }}" href="{{ route('laporan.mingguan') }}">Laporan Mingguan</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('laporan.bulanan') ? 'active' : '' }}" href="{{ route('laporan.bulanan') }}">Laporan Bulanan</a></li>
+                </ul>
+                @endauth
                 <div class="me-5">
                     <ul class="navbar-nav ms-auto mb-lg-0">
                         @guest
@@ -23,7 +30,6 @@
                             <form action="{{ route('logout') }}" method="post">
                                 @csrf
                                 <a-btn-component href="{{ route('logout') }}" @click="submitPrevent">Log-Out</a-btn-component>
-                                <!-- <a href="{{ route('logout') }}" @click="submit" class="btn btn-primary">Log-Out</a> -->
                             </form>
                         </li>
                         @endauth

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Pegawai;
+use App\Models\Absensi;
+use Illuminate\Support\Facades\DB;
 
 class PegawaiController extends Controller
 {
@@ -12,7 +14,7 @@ class PegawaiController extends Controller
         Pegawai::where('status_kehadiran', '!=', 'Absen')
             ->where(function ($q) {
                 $q->whereNull('waktu_hadir')
-                ->orWhere('waktu_hadir', '<', today()); // today() uses APP_TIMEZONE (Jakarta)
+                ->orWhere('waktu_hadir', '<', today());
             })
             ->update([
                 'status_kehadiran' => 'Absen',
@@ -101,6 +103,9 @@ class PegawaiController extends Controller
         
         $status = $validated['status_kehadiran'];
 
+        $this->resetStatusKehadiran();
+        $pegawai->refresh();
+
         if ($status === 'Pulang' && !$pegawai->waktu_hadir) {
             abort(422, 'Belum absen masuk.');
         }
@@ -113,7 +118,21 @@ class PegawaiController extends Controller
             'Absen' => $data += ['waktu_hadir' => null, 'waktu_pulang' => null],
         };
 
-        $pegawai->update($data);
+        DB::transaction(function () use ($pegawai, $data) {
+            $pegawai->update($data);
+
+            // Catat juga ke riwayat (satu baris per pegawai per tanggal).
+            Absensi::upsert([[
+                'pegawai_id'   => $pegawai->id,
+                'tanggal'      => today()->toDateString(),
+                'status'       => $pegawai->status_kehadiran,
+                'waktu_hadir'  => $pegawai->waktu_hadir?->format('Y-m-d H:i:s'),
+                'waktu_pulang' => $pegawai->waktu_pulang?->format('Y-m-d H:i:s'),
+                'created_at'   => now()->format('Y-m-d H:i:s'),
+                'updated_at'   => now()->format('Y-m-d H:i:s'),
+            ]], ['pegawai_id', 'tanggal'], ['status', 'waktu_hadir', 'waktu_pulang', 'updated_at']);
+        });
+
         return response()->json($pegawai);
     }
 }

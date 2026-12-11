@@ -12,7 +12,6 @@
 </div>
 
 @auth
-<!-- <a href="{{ route('pegawai.create') }}" class="btn btn-success mb-3"> Tambah Pegawai</a> -->
 <a-btn-component href="{{ route('pegawai.create') }}">Tambah Pegawai</a-btn-component>
 @endauth
 
@@ -41,7 +40,6 @@
         @auth
         <td>
             <div class="d-flex justify-content-center gap-1">
-            <!-- <a :href="`/pegawai/${pegawai.id}/edit`" class="btn btn-info me-2">Edit</a> -->
             <a-btn-component :href="`/pegawai/${pegawai.id}/edit`">Edit</a-btn-component>
             <form :action="`/pegawai/${pegawai.id}`" method="POST">
                 @csrf

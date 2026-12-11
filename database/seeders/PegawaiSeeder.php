@@ -13,6 +13,9 @@ class PegawaiSeeder extends Seeder
      */
     public function run(): void
     {
-        Pegawai::factory(10)->create();
+        Pegawai::factory(10)->create([
+            'created_at' => now()->subDays(40),
+            'updated_at' => now()->subDays(40),
+        ]);
     }
 }

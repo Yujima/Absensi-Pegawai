@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RiwayatController;
+use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PegawaiController::class, "index"])->name('index');
@@ -17,4 +19,7 @@ Route::middleware('auth')->group(function(){
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
     Route::patch('pegawai/{pegawai}/kehadiran', [PegawaiController::class, 'updateKehadiran'])
     ->name('pegawai.kehadiran');
+    Route::get('riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
+    Route::get('laporan/mingguan', [LaporanController::class, 'mingguan'])->name('laporan.mingguan');
+    Route::get('laporan/bulanan', [LaporanController::class, 'bulanan'])->name('laporan.bulanan');
 });
