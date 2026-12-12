@@ -28,7 +28,7 @@ class PegawaiController extends Controller
     public function index()
     {
         $this->resetStatusKehadiran();
-        $pegawais = Pegawai::all();
+        $pegawais = Pegawai::orderBy('nama_pegawai')->get();
         return view('index', compact('pegawais'));
     }
 
@@ -121,7 +121,6 @@ class PegawaiController extends Controller
         DB::transaction(function () use ($pegawai, $data) {
             $pegawai->update($data);
 
-            // Catat juga ke riwayat (satu baris per pegawai per tanggal).
             Absensi::upsert([[
                 'pegawai_id'   => $pegawai->id,
                 'tanggal'      => today()->toDateString(),

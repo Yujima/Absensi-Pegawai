@@ -1,16 +1,16 @@
 <template>
     <button
         :type="type"
-        :class="[
-            'btn',
-            variants[variant],
-        ]"
+        :class="['btn', `btn-${variant}`, size ? `btn-${size}` : '', block ? 'w-100' : '']"
     >
+        <icon-component v-if="icon" :name="icon" />
         <slot />
     </button>
 </template>
 
 <script setup>
+    import IconComponent from './IconComponent.vue';
+
     defineProps({
         type: {
             type: String,
@@ -18,14 +18,19 @@
         },
         variant: {
             type: String,
-            default: 'primary',
-            validator: (value) => ['primary', 'secondary', 'danger'].includes(value)
+            default: 'primary'
+        },
+        size: {
+            type: String,
+            default: ''
+        },
+        icon: {
+            type: String,
+            default: ''
+        },
+        block: {
+            type: Boolean,
+            default: false
         },
     });
-
-    const variants = {
-        'primary' : 'btn-primary',
-        'secondary' : 'btn-secondary',
-        'danger' : 'btn-danger',
-    };
 </script>
