@@ -27,7 +27,7 @@
             <nav class="navbar navbar-expand-lg navbar-dark">
                 <div class="container-xxl">
                     <a href="{{ route('index') }}" class="navbar-brand">
-                        <span class="brand-mark"><svg class="icon"><use href="#i-check"/></svg></span>
+                        <span class="brand-mark"><svg class="icon"><use href="#i-user"/></svg></span>
                         Absensi Pegawai
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama"
